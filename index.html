@@ -1,111 +1,995 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#07111f" />
-  <meta name="description" content="Shubham Shrikant Jadhav — Embedded Software Engineer specializing in firmware, microcontrollers, automation and hardware-software integration." />
+
+  <meta
+    name="description"
+    content="Shubham Shrikant Jadhav — Embedded Software Engineer specializing in firmware development, microcontrollers, industrial automation and hardware-software integration."
+  />
+  <meta
+    name="keywords"
+    content="Shubham Jadhav, Embedded Software Engineer, Embedded C, STM32, Firmware Developer, ESP32, PIC16F, NXP, Industrial Automation"
+  />
+  <meta name="author" content="Shubham Shrikant Jadhav" />
+
+  <meta property="og:title" content="Shubham Jadhav | Embedded Software Engineer" />
+  <meta
+    property="og:description"
+    content="Explore my embedded firmware, microcontroller and industrial automation projects."
+  />
+  <meta property="og:type" content="website" />
+
   <title>Shubham Jadhav | Embedded Software Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main stylesheet -->
   <link rel="stylesheet" href="assets/style.css" />
+
+  <!-- Fallback when JavaScript is disabled -->
+  <noscript>
+    <style>
+      .intro-loader,
+      .cursor-dot,
+      .cursor-ring,
+      #particleCanvas {
+        display: none !important;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+      }
+
+      html {
+        scroll-behavior: auto !important;
+      }
+    </style>
+  </noscript>
 </head>
+
 <body>
+
+  <!-- Skip navigation -->
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <!-- Intro loader -->
   <div class="intro-loader" id="introLoader" aria-label="Loading portfolio">
     <div class="loader-mark">SJ<span>.</span></div>
     <div class="loader-track"><i></i></div>
-    <p>INITIALIZING PORTFOLIO <b id="loaderPercent">00</b></p>
+    <p>
+      INITIALIZING PORTFOLIO
+      <b id="loaderPercent">00</b>
+    </p>
   </div>
-  <div class="cursor-dot" id="cursorDot"></div><div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Custom cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Background effects -->
   <canvas id="particleCanvas" aria-hidden="true"></canvas>
-  <div class="noise"></div>
-  <div class="progress"><span id="progressBar"></span></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- Scroll progress -->
+  <div class="progress" aria-hidden="true">
+    <span id="progressBar"></span>
+  </div>
+
+  <!-- Header -->
   <header class="site-header" id="top">
-    <a class="brand" href="#home" aria-label="Shubham Jadhav home"><span class="brand-mark">SJ</span><span>SHUBHAM<span class="brand-dot">.</span></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav id="navMenu">
-      <a href="#about">About</a><a href="#skills">Expertise</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a>
-      <a class="nav-contact" href="#contact">Let's connect <span>↗</span></a>
+
+    <a class="brand" href="#home" aria-label="Shubham Jadhav home">
+      <span class="brand-mark">SJ</span>
+      <span>SHUBHAM<span class="brand-dot">.</span></span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="navMenu"
+    >
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="navMenu" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Expertise</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a class="nav-contact" href="#contact">
+        Let's connect <span>↗</span>
+      </a>
     </nav>
+
   </header>
 
-  <main>
+  <main id="main-content">
+
+    <!-- HERO -->
     <section class="hero section" id="home">
-      <div class="hero-grid"></div><div class="orb orb-one"></div><div class="orb orb-two"></div>
+
+      <div class="hero-grid"></div>
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+
       <div class="hero-copy">
-        <div class="eyebrow reveal"><span class="status-dot"></span> EMBEDDED SOFTWARE ENGINEER <span class="eyebrow-line"></span> PUNE, INDIA</div>
-        <h1 class="reveal">Engineering <span class="gradient-text">intelligence</span><br>into hardware<br>and real-world systems<span class="blue-period">.</span></h1>
-        <p class="hero-intro reveal">I'm <strong>Shubham Shrikant Jadhav</strong> — an Embedded Software Engineer with 4 years of experience building firmware, debugging systems and bringing hardware and software together.</p>
-        <div class="hero-actions reveal"><a class="btn btn-primary" href="#projects">Explore my work <span>↘</span></a><a class="btn btn-ghost" href="#contact">Get in touch <span>↗</span></a><a class="text-link" href="mailto:shubhamjadhav140149@gmail.com?subject=Embedded%20Engineering%20Opportunity">Discuss an opportunity ↗</a></div>
-        <div class="hero-meta reveal"><div><strong>04<span>+</span></strong><small>YEARS EXPERIENCE</small></div><i></i><div><strong>05</strong><small>FEATURED PROJECTS</small></div><i></i><div><strong>∞</strong><small>IDEAS TO BUILD</small></div></div>
-      </div>
-      <div class="hero-visual reveal">
-        <div class="visual-label label-top"><span class="pulse"></span> SYSTEM ONLINE</div>
-        <div class="circuit-board">
-          <div class="board-grid"></div><div class="chip"><div class="chip-inner"><span>MCU</span><b>STM32</b><small>32-BIT CORE</small></div></div>
-          <div class="trace trace-a"></div><div class="trace trace-b"></div><div class="trace trace-c"></div><div class="trace trace-d"></div>
-          <span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="node n4"></span><span class="node n5"></span>
-          <div class="circuit-tag tag-a">UART <b>ACTIVE</b></div><div class="circuit-tag tag-b">GPIO <b>READY</b></div><div class="circuit-tag tag-c">I²C <b>CONNECTED</b></div>
-          <div class="scan-line"></div>
+
+        <div class="eyebrow reveal">
+          <span class="status-dot"></span>
+          EMBEDDED SOFTWARE ENGINEER
+          <span class="eyebrow-line"></span>
+          PUNE, INDIA
         </div>
-        <div class="visual-label label-bottom">FIRMWARE <span>•</span> INTEGRATION <span>•</span> INNOVATION</div>
-        <div class="floating-code code-one">while (system_ready) {<br>&nbsp;&nbsp;build();<br>&nbsp;&nbsp;test();<br>}</div>
-        <div class="floating-code code-two">GPIO · PWM · ADC</div>
+
+        <h1 class="reveal">
+          Engineering
+          <span class="gradient-text">intelligence</span><br />
+          into hardware<br />
+          and real-world systems<span class="blue-period">.</span>
+        </h1>
+
+        <p class="hero-intro reveal">
+          I'm <strong>Shubham Shrikant Jadhav</strong> —
+          an Embedded Software Engineer with 4 years of experience
+          building firmware, debugging systems and bringing hardware
+          and software together.
+        </p>
+
+        <div class="hero-actions reveal">
+
+          <a class="btn btn-primary" href="#projects">
+            Explore my work <span>↘</span>
+          </a>
+
+          <a class="btn btn-ghost" href="#contact">
+            Get in touch <span>↗</span>
+          </a>
+
+          <a
+            class="text-link"
+            href="mailto:shubhamjadhav140149@gmail.com?subject=Embedded%20Engineering%20Opportunity"
+          >
+            Discuss an opportunity ↗
+          </a>
+
+        </div>
+
+        <div class="hero-meta reveal">
+
+          <div>
+            <strong>04<span>+</span></strong>
+            <small>YEARS EXPERIENCE</small>
+          </div>
+
+          <i></i>
+
+          <div>
+            <strong>05</strong>
+            <small>FEATURED PROJECTS</small>
+          </div>
+
+          <i></i>
+
+          <div>
+            <strong>∞</strong>
+            <small>IDEAS TO BUILD</small>
+          </div>
+
+        </div>
+
       </div>
-      <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
+
+      <!-- Animated circuit illustration -->
+      <div class="hero-visual reveal">
+
+        <div class="visual-label label-top">
+          <span class="pulse"></span>
+          SYSTEM ONLINE
+        </div>
+
+        <div class="circuit-board">
+
+          <div class="board-grid"></div>
+
+          <div class="chip">
+            <div class="chip-inner">
+              <span>MCU</span>
+              <b>STM32</b>
+              <small>32-BIT CORE</small>
+            </div>
+          </div>
+
+          <div class="trace trace-a"></div>
+          <div class="trace trace-b"></div>
+          <div class="trace trace-c"></div>
+          <div class="trace trace-d"></div>
+
+          <span class="node n1"></span>
+          <span class="node n2"></span>
+          <span class="node n3"></span>
+          <span class="node n4"></span>
+          <span class="node n5"></span>
+
+          <div class="circuit-tag tag-a">
+            UART <b>ACTIVE</b>
+          </div>
+
+          <div class="circuit-tag tag-b">
+            GPIO <b>READY</b>
+          </div>
+
+          <div class="circuit-tag tag-c">
+            I²C <b>CONNECTED</b>
+          </div>
+
+          <div class="scan-line"></div>
+
+        </div>
+
+        <div class="visual-label label-bottom">
+          FIRMWARE <span>•</span>
+          INTEGRATION <span>•</span>
+          INNOVATION
+        </div>
+
+        <div class="floating-code code-one">
+          while (system_ready) {<br />
+          &nbsp;&nbsp;build();<br />
+          &nbsp;&nbsp;test();<br />
+          }
+        </div>
+
+        <div class="floating-code code-two">
+          GPIO · PWM · ADC
+        </div>
+
+      </div>
+
+      <a class="scroll-cue" href="#about">
+        <span></span>
+        SCROLL TO EXPLORE
+      </a>
+
     </section>
 
+    <!-- ABOUT -->
     <section class="about section" id="about">
-      <div class="section-kicker reveal">01 / ABOUT</div>
-      <div class="about-layout"><div><h2 class="section-title reveal">Engineering at the<br>intersection of <span class="gradient-text">code & circuits.</span></h2></div><div class="about-text reveal"><p>Embedded Software Engineer with 4 years of experience in firmware development, testing, debugging and hardware–software integration. I work across microcontroller platforms, communication protocols, sensor and motor interfacing, and system integration.</p><p>From product tracking and packaging automation to GSM-based alert systems, I enjoy solving practical engineering challenges and making machines work smarter.</p><div class="about-tags"><span>Firmware Development</span><span>System Debugging</span><span>Hardware Integration</span><span>Industrial Automation</span></div></div></div>
-      <div class="stat-strip reveal"><div><strong data-count="4">0</strong><span>Years in embedded engineering</span></div><div><strong data-count="3">0</strong><span>Professional teams</span></div><div><strong data-count="5">0</strong><span>Highlighted projects</span></div><div><strong>End-to-end</strong><span>Development mindset</span></div></div>
+
+      <div class="section-kicker reveal">
+        01 / ABOUT
+      </div>
+
+      <div class="about-layout">
+
+        <div>
+          <h2 class="section-title reveal">
+            Engineering at the<br />
+            intersection of
+            <span class="gradient-text">code & circuits.</span>
+          </h2>
+        </div>
+
+        <div class="about-text reveal">
+
+          <p>
+            Embedded Software Engineer with 4 years of experience
+            in firmware development, testing, debugging and
+            hardware–software integration. I work across
+            microcontroller platforms, communication protocols,
+            sensor and motor interfacing, and system integration.
+          </p>
+
+          <p>
+            From product tracking and packaging automation to
+            GSM-based alert systems, I enjoy solving practical
+            engineering challenges and making machines work smarter.
+          </p>
+
+          <div class="about-tags">
+            <span>Firmware Development</span>
+            <span>System Debugging</span>
+            <span>Hardware Integration</span>
+            <span>Industrial Automation</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Counters now show useful values even if animation fails -->
+      <div class="stat-strip reveal">
+
+        <div>
+          <strong data-count="4">4</strong>
+          <span>Years in embedded engineering</span>
+        </div>
+
+        <div>
+          <strong data-count="3">3</strong>
+          <span>Companies</span>
+        </div>
+
+        <div>
+          <strong data-count="5">5</strong>
+          <span>Highlighted projects</span>
+        </div>
+
+        <div>
+          <strong>End-to-end</strong>
+          <span>Development mindset</span>
+        </div>
+
+      </div>
+
     </section>
 
+    <!-- TECHNICAL SKILLS -->
     <section class="skills section" id="skills">
-      <div class="section-kicker reveal">02 / TECHNICAL EXPERTISE</div><div class="section-heading-row"><h2 class="section-title reveal">Tools of the <span class="gradient-text">trade.</span></h2><p class="section-note reveal">A practical toolkit for developing, testing and integrating embedded systems.</p></div>
+
+      <div class="section-kicker reveal">
+        02 / TECHNICAL EXPERTISE
+      </div>
+
+      <div class="section-heading-row">
+
+        <h2 class="section-title reveal">
+          Tools of the <span class="gradient-text">trade.</span>
+        </h2>
+
+        <p class="section-note reveal">
+          A practical toolkit for developing, testing and integrating
+          embedded systems.
+        </p>
+
+      </div>
+
       <div class="skills-grid">
-        <article class="skill-card reveal"><div class="skill-icon">&lt;/&gt;</div><h3>Programming</h3><p>C · Embedded C · Python · Bare-Metal Programming</p><div class="skill-line"><span style="width:90%"></span></div></article>
-        <article class="skill-card reveal"><div class="skill-icon">⌘</div><h3>Microcontrollers</h3><p>STM32 · NXP/LPC1768 · Nuvoton · ESP32 · PIC16/18</p><div class="skill-line"><span style="width:92%"></span></div></article>
-        <article class="skill-card reveal"><div class="skill-icon">⇄</div><h3>Communication Protocols</h3><p>UART · I²C · SPI · CAN · Modbus · USB</p><div class="skill-line"><span style="width:88%"></span></div></article>
-        <article class="skill-card reveal"><div class="skill-icon">⌁</div><h3>Networking & IoT</h3><p>Wi-Fi · BLE · TCP/IP · HTTP · Ethernet</p><div class="skill-line"><span style="width:80%"></span></div></article>
-        <article class="skill-card reveal"><div class="skill-icon">◉</div><h3>Embedded Concepts</h3><p>Interrupts · GPIO · ADC · DAC · PWM · MCPWM · Timers · Motor Control</p><div class="skill-line"><span style="width:90%"></span></div></article>
-        <article class="skill-card reveal"><div class="skill-icon">⚙</div><h3>Hardware & Systems</h3><p>DC · BLDC · Servo · Stepper Motors · Sensor Integration</p><div class="skill-line"><span style="width:86%"></span></div></article>
-        <article class="skill-card reveal"><div class="skill-icon">▣</div><h3>Development Tools</h3><p>Keil · MPLAB · STM32CubeIDE · CubeMX · Arduino IDE</p><div class="skill-line"><span style="width:86%"></span></div></article>
-        <article class="skill-card reveal"><div class="skill-icon">⌕</div><h3>Debugging & Testing</h3><p>Multimeter · Oscilloscope · Logic Analyzer · SWD</p><div class="skill-line"><span style="width:88%"></span></div></article>
+
+        <article class="skill-card reveal">
+          <div class="skill-icon">&lt;/&gt;</div>
+          <h3>Programming</h3>
+          <p>C · Embedded C · Python · Bare-Metal Programming</p>
+          <div class="skill-line"><span style="width:90%"></span></div>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-icon">⌘</div>
+          <h3>Microcontrollers</h3>
+          <p>STM32 · NXP/LPC1768 · Nuvoton · ESP32 · PIC16/18</p>
+          <div class="skill-line"><span style="width:92%"></span></div>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-icon">⇄</div>
+          <h3>Communication Protocols</h3>
+          <p>UART · I²C · SPI · CAN · Modbus · USB</p>
+          <div class="skill-line"><span style="width:88%"></span></div>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-icon">⌁</div>
+          <h3>Networking & IoT</h3>
+          <p>Wi-Fi · BLE · TCP/IP · HTTP · Ethernet</p>
+          <div class="skill-line"><span style="width:80%"></span></div>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-icon">◉</div>
+          <h3>Embedded Concepts</h3>
+          <p>Interrupts · GPIO · ADC · DAC · PWM · MCPWM · Timers · Motor Control</p>
+          <div class="skill-line"><span style="width:90%"></span></div>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-icon">⚙</div>
+          <h3>Hardware & Systems</h3>
+          <p>DC · BLDC · Servo · Stepper Motors · Sensor Integration</p>
+          <div class="skill-line"><span style="width:86%"></span></div>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-icon">▣</div>
+          <h3>Development Tools</h3>
+          <p>Keil · MPLAB · STM32CubeIDE · CubeMX · Arduino IDE</p>
+          <div class="skill-line"><span style="width:86%"></span></div>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-icon">⌕</div>
+          <h3>Debugging & Testing</h3>
+          <p>Multimeter · Oscilloscope · Logic Analyzer · SWD</p>
+          <div class="skill-line"><span style="width:88%"></span></div>
+        </article>
+
       </div>
+
     </section>
 
+    <!-- EXPERIENCE -->
     <section class="experience section" id="experience">
-      <div class="section-kicker reveal">03 / CAREER JOURNEY</div><div class="section-heading-row"><h2 class="section-title reveal">Where I've <span class="gradient-text">built experience.</span></h2><p class="section-note reveal">Professional roles in firmware development, testing and product integration.</p></div>
+
+      <div class="section-kicker reveal">
+        03 / CAREER JOURNEY
+      </div>
+
+      <div class="section-heading-row">
+
+        <h2 class="section-title reveal">
+          Where I've <span class="gradient-text">built experience.</span>
+        </h2>
+
+        <p class="section-note reveal">
+          Professional roles in firmware development, testing
+          and product integration.
+        </p>
+
+      </div>
+
       <div class="timeline">
-        <article class="timeline-item reveal"><div class="timeline-date">OCT 2024 — PRESENT</div><div class="timeline-marker"></div><div class="timeline-content"><div class="role-top"><div><h3>Embedded Software Engineer</h3><h4>Propix Technologies Pvt. Ltd. <span>· Pune, India</span></h4></div><span class="role-index">01</span></div><ul><li>Design and develop embedded firmware for microcontroller-based systems, including Nuvoton and NXP platforms.</li><li>Develop and execute test plans for motors and sensors.</li><li>Debug and troubleshoot embedded systems to identify and resolve firmware and integration issues.</li><li>Maintain software and test documentation.</li></ul></div></article>
-        <article class="timeline-item reveal"><div class="timeline-date">OCT 2023 — SEP 2024</div><div class="timeline-marker"></div><div class="timeline-content"><div class="role-top"><div><h3>Embedded Software Engineer</h3><h4>Minilec India Pvt. Ltd. <span>· Pune, India</span></h4></div><span class="role-index">02</span></div><ul><li>Developed firmware for microcontroller-based products and supported new product design integration.</li><li>Developed and executed test plans and performed unit testing to validate software behavior.</li><li>Debugged and troubleshot system issues to improve system stability.</li><li>Maintained software documentation and supported communication/data-transfer testing.</li></ul></div></article>
-        <article class="timeline-item reveal"><div class="timeline-date">DEC 2022 — SEP 2023</div><div class="timeline-marker"></div><div class="timeline-content"><div class="role-top"><div><h3>Embedded Engineer</h3><h4>Kinetic Electric Motor <span>· Pune, India</span></h4></div><span class="role-index">03</span></div><ul><li>Executed tests and analyzed results against design specifications.</li><li>Debugged and troubleshot embedded software and system issues.</li><li>Prepared and maintained test documentation.</li><li>Worked with hardware and software engineers to support product quality.</li></ul></div></article>
+
+        <article class="timeline-item reveal">
+
+          <div class="timeline-date">
+            OCT 2024 — PRESENT
+          </div>
+
+          <div class="timeline-marker"></div>
+
+          <div class="timeline-content">
+
+            <div class="role-top">
+              <div>
+                <h3>Embedded Software Engineer</h3>
+                <h4>
+                  Propix Technologies Pvt. Ltd.
+                  <span>· Pune, India</span>
+                </h4>
+              </div>
+              <span class="role-index">01</span>
+            </div>
+
+            <ul>
+              <li>Design and develop embedded firmware for microcontroller-based systems, including Nuvoton and NXP platforms.</li>
+              <li>Develop and execute test plans for motors and sensors.</li>
+              <li>Debug and troubleshoot embedded systems to identify and resolve firmware and integration issues.</li>
+              <li>Maintain software and test documentation.</li>
+            </ul>
+
+          </div>
+
+        </article>
+
+        <article class="timeline-item reveal">
+
+          <div class="timeline-date">
+            OCT 2023 — SEP 2024
+          </div>
+
+          <div class="timeline-marker"></div>
+
+          <div class="timeline-content">
+
+            <div class="role-top">
+              <div>
+                <h3>Embedded Software Engineer</h3>
+                <h4>
+                  Minilec India Pvt. Ltd.
+                  <span>· Pune, India</span>
+                </h4>
+              </div>
+              <span class="role-index">02</span>
+            </div>
+
+            <ul>
+              <li>Developed firmware for microcontroller-based products and supported new product design integration.</li>
+              <li>Developed and executed test plans and performed unit testing to validate software behavior.</li>
+              <li>Debugged and troubleshot system issues to improve system stability.</li>
+              <li>Maintained software documentation and supported communication/data-transfer testing.</li>
+            </ul>
+
+          </div>
+
+        </article>
+
+        <article class="timeline-item reveal">
+
+          <div class="timeline-date">
+            DEC 2022 — SEP 2023
+          </div>
+
+          <div class="timeline-marker"></div>
+
+          <div class="timeline-content">
+
+            <div class="role-top">
+              <div>
+                <h3>Embedded Engineer</h3>
+                <h4>
+                  Kinetic Electric Motor
+                  <span>· Pune, India</span>
+                </h4>
+              </div>
+              <span class="role-index">03</span>
+            </div>
+
+            <ul>
+              <li>Executed tests and analyzed results against design specifications.</li>
+              <li>Debugged and troubleshot embedded software and system issues.</li>
+              <li>Prepared and maintained test documentation.</li>
+              <li>Worked with hardware and software engineers to support product quality.</li>
+            </ul>
+
+          </div>
+
+        </article>
+
       </div>
+
     </section>
 
+    <!-- PROJECTS -->
     <section class="projects section" id="projects">
-      <div class="section-kicker reveal">04 / SELECTED PROJECTS</div><div class="section-heading-row"><h2 class="section-title reveal">Real systems.<br><span class="gradient-text">Practical impact.</span></h2><p class="section-note reveal">A selection of embedded firmware and automation work described in my engineering experience.</p></div>
-      <div class="project-grid">
-        <article class="project-card project-feature reveal"><div class="project-art art-track"><div class="conveyor"><i></i><i></i><i></i><i></i><i></i></div><div class="sensor-beam"></div><div class="inspection-box">VISION<br><b>SCAN</b></div><div class="reject-arm"></div><span class="art-caption">TRACK / INSPECT / REJECT</span></div><div class="project-info"><div class="project-meta"><span>01 / INDUSTRIAL AUTOMATION</span><span>FIRMWARE</span></div><h3>Track & Trace System</h3><h4>Conveyor-Based Product Inspection</h4><p>Embedded firmware for encoder-based product tracking and camera/printer triggering, with UART communication, inspection-result tracking, rejection logic and verification.</p><div class="chips"><span>UART</span><span>Encoder</span><span>Timeout Logic</span><span>System Integration</span></div><details class="project-details"><summary>Explore technical implementation <span>＋</span></summary><ul><li>Developed and maintained embedded firmware for encoder-based product tracking and camera/printer triggering.</li><li>Implemented UART communication, index-based inspection result tracking, product rejection logic, and rejection verification.</li><li>Handled result timeout and verification timeout conditions using time-based logic.</li><li>Performed firmware testing, debugging, system integration, and technical documentation.</li><li>Supported integration of optional Pick & Place and packaging units based on customer requirements.</li></ul></details></div></article>
-        <article class="project-card reveal"><div class="project-art art-servo"><div class="servo-ring"><div class="servo-hub"></div><div class="servo-arm"></div></div><div class="pulse-wave"></div><span class="art-caption">PRECISION MOTION CONTROL</span></div><div class="project-info"><div class="project-meta"><span>02 / MOTION CONTROL</span><span>FIRMWARE</span></div><h3>Servo-Based Label Applicator</h3><h4>Carton & Bottle Packaging</h4><p>Timer-based pulse generation, PPR and mm/rotation calculations for accurate dispensing, laser label-gap detection and reusable drive configurations.</p><div class="chips"><span>Servo</span><span>PWM / Timers</span><span>Laser Sensor</span><span>Motor Drives</span></div><details class="project-details"><summary>Explore technical implementation <span>＋</span></summary><ul><li>Developed embedded firmware for servo-based label applicator systems.</li><li>Implemented timer-based pulse generation using output toggling for servomotor and label dispensing.</li><li>Calculated motor pulses using PPR and mm/rotation to achieve accurate label dispensing distance.</li><li>Integrated a laser sensor to detect label gaps.</li><li>Developed reusable servo drive configuration files for FUJI, INOVANCE, and FLEXEM drives.</li><li>Integrated Track & Trace, vision inspection, encoder triggering, label dispensing, and rejection systems based on customer requirements.</li></ul></details></div></article>
-        <article class="project-card reveal"><div class="project-art art-gsm"><div class="signal-rings"><i></i><i></i><i></i><b>GSM</b></div><div class="signal-base"></div><span class="art-caption">MONITOR / LOG / ALERT</span></div><div class="project-info"><div class="project-meta"><span>03 / CONNECTED SYSTEMS</span><span>IOT</span></div><h3>GSM-Based Annunciator</h3><h4>Automation & Fault Alert System</h4><p>Developed from ESP32 prototype to PIC16F implementation, including Modbus RTU fault extraction, GSM date/time, SMS alerts, EEPROM fault logging and user management.</p><div class="chips"><span>ESP32</span><span>PIC16F</span><span>Modbus RTU</span><span>EEPROM</span></div><details class="project-details"><summary>Explore technical implementation <span>＋</span></summary><ul><li>Developed the complete system, from prototype on ESP32 to a fully functional PIC16F-based final implementation.</li><li>Implemented Modbus RTU fault data extraction, GSM-based date/time reception, and SMS alerts to registered users, EEPROM-based fault logging and user management.</li><li>Integrated UART communication interfaces and I²C EEPROM for annunciator, PC, GSM, and storage.</li><li>Performed end-to-end firmware development, testing, debugging, and documentation independently.</li></ul></details></div></article>
-        <article class="project-card reveal"><div class="project-art art-robot"><div class="robot"><div class="robot-head"><i></i><i></i></div><div class="robot-body"><span>Rx</span></div><div class="robot-wheel left"></div><div class="robot-wheel right"></div><div class="robot-arm"></div></div><div class="robot-path"></div><span class="art-caption">SENSE / NAVIGATE / DISPENSE</span></div><div class="project-info"><div class="project-meta"><span>04 / ROBOTICS</span><span>AUTOMATION</span></div><h3>Automated Medicine Dispenser Robot</h3><h4>Scheduled Line-Following Robot</h4><p>Line-following robot with servo dispensing, RTC-based schedules, RFID station tracking, IR and ultrasonic obstacle detection, LCD status and buzzer alerts.</p><div class="chips"><span>RTC</span><span>RFID</span><span>IR / Ultrasonic</span><span>Servo</span></div><details class="project-details"><summary>Explore technical implementation <span>＋</span></summary><ul><li>Designed and developed a fully automated line-following robot with a servo motor-based medicine dispensing mechanism.</li><li>Implemented RTC-based clock and automatic medicine dispensing at predefined times and stations.</li><li>Implemented RFID for station tracking, line tracking and obstacle detection using IR and ultrasonic sensors.</li><li>Developed dispensing sequences with return-to-home positioning after completing medicine delivery.</li><li>Integrated LCD display and buzzer for real-time status monitoring, operation indication, and user alerts.</li></ul></details></div></article>
-        <article class="project-card reveal"><div class="project-art art-tdk"><div class="factory-lines"><div class="factory-rail"></div><div class="factory-motors"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="factory-boxes"><i></i><i></i><i></i></div></div><span class="art-caption">SEQUENCE / POSITION / PACKAGE</span></div><div class="project-info"><div class="project-meta"><span>05 / MACHINE AUTOMATION</span><span>PLC + MCU</span></div><h3>TDK Capacitor Case Packaging</h3><h4>Automatic Guide Adjustment System</h4><p>PLC logic and LPC1768 firmware for automated packaging, 11-pusher sequencing, product counting, case transfer and synchronized positioning of six motors.</p><div class="chips"><span>LPC1768</span><span>PLC Logic</span><span>Serial Comms</span><span>6-Motor Sync</span></div><details class="project-details"><summary>Explore technical implementation <span>＋</span></summary><ul><li>Developed both PLC logic and LPC1768 firmware for automated capacitor packaging and motorized guide adjustment.</li><li>Implemented 11-pusher sequencing, capacitor row/column counting, foam placement, multi-layer packing, and case transfer.</li><li>Developed PC and in-house software serial communication for product selection and machine control.</li><li>Implemented pulse-based, product-wise guide positioning with synchronized control of 6 motors simultaneously.</li><li>Performed end-to-end development, testing, debugging, and system integration independently.</li></ul></details></div></article>
+
+      <div class="section-kicker reveal">
+        04 / SELECTED PROJECTS
       </div>
+
+      <div class="section-heading-row">
+
+        <h2 class="section-title reveal">
+          Real systems.<br />
+          <span class="gradient-text">Practical impact.</span>
+        </h2>
+
+        <p class="section-note reveal">
+          A selection of embedded firmware and automation work
+          described in my engineering experience.
+        </p>
+
+      </div>
+
+      <div class="project-grid">
+
+        <!-- Project 1 -->
+        <article class="project-card project-feature reveal">
+
+          <div class="project-art art-track">
+            <div class="conveyor">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="sensor-beam"></div>
+            <div class="inspection-box">
+              VISION<br /><b>SCAN</b>
+            </div>
+            <div class="reject-arm"></div>
+            <span class="art-caption">TRACK / INSPECT / REJECT</span>
+          </div>
+
+          <div class="project-info">
+
+            <div class="project-meta">
+              <span>01 / INDUSTRIAL AUTOMATION</span>
+              <span>FIRMWARE</span>
+            </div>
+
+            <h3>Track & Trace System</h3>
+            <h4>Conveyor-Based Product Inspection</h4>
+
+            <p>
+              Embedded firmware for encoder-based product tracking
+              and camera/printer triggering, with UART communication,
+              inspection-result tracking, rejection logic and verification.
+            </p>
+
+            <div class="chips">
+              <span>UART</span>
+              <span>Encoder</span>
+              <span>Timeout Logic</span>
+              <span>System Integration</span>
+            </div>
+
+            <details class="project-details">
+              <summary>
+                Explore technical implementation <span>＋</span>
+              </summary>
+              <ul>
+                <li>Developed and maintained embedded firmware for encoder-based product tracking and camera/printer triggering.</li>
+                <li>Implemented UART communication, index-based inspection result tracking, product rejection logic, and rejection verification.</li>
+                <li>Handled result timeout and verification timeout conditions using time-based logic.</li>
+                <li>Performed firmware testing, debugging, system integration, and technical documentation.</li>
+                <li>Supported integration of optional Pick & Place and packaging units based on customer requirements.</li>
+              </ul>
+            </details>
+
+          </div>
+
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card reveal">
+
+          <div class="project-art art-servo">
+            <div class="servo-ring">
+              <div class="servo-hub"></div>
+              <div class="servo-arm"></div>
+            </div>
+            <div class="pulse-wave"></div>
+            <span class="art-caption">PRECISION MOTION CONTROL</span>
+          </div>
+
+          <div class="project-info">
+
+            <div class="project-meta">
+              <span>02 / MOTION CONTROL</span>
+              <span>FIRMWARE</span>
+            </div>
+
+            <h3>Servo-Based Label Applicator</h3>
+            <h4>Carton & Bottle Packaging</h4>
+
+            <p>
+              Timer-based pulse generation, PPR and mm/rotation
+              calculations for accurate dispensing, laser label-gap
+              detection and reusable drive configurations.
+            </p>
+
+            <div class="chips">
+              <span>Servo</span>
+              <span>PWM / Timers</span>
+              <span>Laser Sensor</span>
+              <span>Motor Drives</span>
+            </div>
+
+            <details class="project-details">
+              <summary>
+                Explore technical implementation <span>＋</span>
+              </summary>
+              <ul>
+                <li>Developed embedded firmware for servo-based label applicator systems.</li>
+                <li>Implemented timer-based pulse generation using output toggling for servomotor and label dispensing.</li>
+                <li>Calculated motor pulses using PPR and mm/rotation to achieve accurate label dispensing distance.</li>
+                <li>Integrated a laser sensor to detect label gaps.</li>
+                <li>Developed reusable servo drive configuration files for FUJI, INOVANCE, and FLEXEM drives.</li>
+                <li>Integrated Track & Trace, vision inspection, encoder triggering, label dispensing, and rejection systems based on customer requirements.</li>
+              </ul>
+            </details>
+
+          </div>
+
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card reveal">
+
+          <div class="project-art art-gsm">
+            <div class="signal-rings">
+              <i></i><i></i><i></i><b>GSM</b>
+            </div>
+            <div class="signal-base"></div>
+            <span class="art-caption">MONITOR / LOG / ALERT</span>
+          </div>
+
+          <div class="project-info">
+
+            <div class="project-meta">
+              <span>03 / CONNECTED SYSTEMS</span>
+              <span>IOT</span>
+            </div>
+
+            <h3>GSM-Based Annunciator</h3>
+            <h4>Automation & Fault Alert System</h4>
+
+            <p>
+              Developed from ESP32 prototype to PIC16F implementation,
+              including Modbus RTU fault extraction, GSM date/time,
+              SMS alerts, EEPROM fault logging and user management.
+            </p>
+
+            <div class="chips">
+              <span>ESP32</span>
+              <span>PIC16F</span>
+              <span>Modbus RTU</span>
+              <span>EEPROM</span>
+            </div>
+
+            <details class="project-details">
+              <summary>
+                Explore technical implementation <span>＋</span>
+              </summary>
+              <ul>
+                <li>Developed the complete system, from prototype on ESP32 to a fully functional PIC16F-based final implementation.</li>
+                <li>Implemented Modbus RTU fault data extraction, GSM-based date/time reception, and SMS alerts to registered users, EEPROM-based fault logging and user management.</li>
+                <li>Integrated UART communication interfaces and I²C EEPROM for annunciator, PC, GSM, and storage.</li>
+                <li>Performed end-to-end firmware development, testing, debugging, and documentation independently.</li>
+              </ul>
+            </details>
+
+          </div>
+
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card reveal">
+
+          <div class="project-art art-robot">
+            <div class="robot">
+              <div class="robot-head"><i></i><i></i></div>
+              <div class="robot-body"><span>Rx</span></div>
+              <div class="robot-wheel left"></div>
+              <div class="robot-wheel right"></div>
+              <div class="robot-arm"></div>
+            </div>
+            <div class="robot-path"></div>
+            <span class="art-caption">SENSE / NAVIGATE / DISPENSE</span>
+          </div>
+
+          <div class="project-info">
+
+            <div class="project-meta">
+              <span>04 / ROBOTICS</span>
+              <span>AUTOMATION</span>
+            </div>
+
+            <h3>Automated Medicine Dispenser Robot</h3>
+            <h4>Scheduled Line-Following Robot</h4>
+
+            <p>
+              Line-following robot with servo dispensing, RTC-based
+              schedules, RFID station tracking, IR and ultrasonic
+              obstacle detection, LCD status and buzzer alerts.
+            </p>
+
+            <div class="chips">
+              <span>RTC</span>
+              <span>RFID</span>
+              <span>IR / Ultrasonic</span>
+              <span>Servo</span>
+            </div>
+
+            <details class="project-details">
+              <summary>
+                Explore technical implementation <span>＋</span>
+              </summary>
+              <ul>
+                <li>Designed and developed a fully automated line-following robot with a servo motor-based medicine dispensing mechanism.</li>
+                <li>Implemented RTC-based clock and automatic medicine dispensing at predefined times and stations.</li>
+                <li>Implemented RFID for station tracking, line tracking and obstacle detection using IR and ultrasonic sensors.</li>
+                <li>Developed dispensing sequences with return-to-home positioning after completing medicine delivery.</li>
+                <li>Integrated LCD display and buzzer for real-time status monitoring, operation indication, and user alerts.</li>
+              </ul>
+            </details>
+
+          </div>
+
+        </article>
+
+        <!-- Project 5 -->
+        <article class="project-card reveal">
+
+          <div class="project-art art-tdk">
+            <div class="factory-lines">
+              <div class="factory-rail"></div>
+              <div class="factory-motors">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="factory-boxes">
+                <i></i><i></i><i></i>
+              </div>
+            </div>
+            <span class="art-caption">SEQUENCE / POSITION / PACKAGE</span>
+          </div>
+
+          <div class="project-info">
+
+            <div class="project-meta">
+              <span>05 / MACHINE AUTOMATION</span>
+              <span>PLC + MCU</span>
+            </div>
+
+            <h3>TDK Capacitor Case Packaging</h3>
+            <h4>Automatic Guide Adjustment System</h4>
+
+            <p>
+              PLC logic and LPC1768 firmware for automated packaging,
+              11-pusher sequencing, product counting, case transfer
+              and synchronized positioning of six motors.
+            </p>
+
+            <div class="chips">
+              <span>LPC1768</span>
+              <span>PLC Logic</span>
+              <span>Serial Comms</span>
+              <span>6-Motor Sync</span>
+            </div>
+
+            <details class="project-details">
+              <summary>
+                Explore technical implementation <span>＋</span>
+              </summary>
+              <ul>
+                <li>Developed both PLC logic and LPC1768 firmware for automated capacitor packaging and motorized guide adjustment.</li>
+                <li>Implemented 11-pusher sequencing, capacitor row/column counting, foam placement, multi-layer packing, and case transfer.</li>
+                <li>Developed PC and in-house software serial communication for product selection and machine control.</li>
+                <li>Implemented pulse-based, product-wise guide positioning with synchronized control of 6 motors simultaneously.</li>
+                <li>Performed end-to-end development, testing, debugging, and system integration independently.</li>
+              </ul>
+            </details>
+
+          </div>
+
+        </article>
+
+      </div>
+
     </section>
 
+    <!-- EDUCATION -->
     <section class="education section" id="education">
-      <div class="section-kicker reveal">05 / EDUCATION</div><div class="section-heading-row"><h2 class="section-title reveal">Built on a strong <span class="gradient-text">foundation.</span></h2></div>
-      <div class="education-grid"><article class="education-card primary-edu reveal"><span class="edu-year">2022</span><span class="edu-type">BACHELOR'S DEGREE</span><h3>B.Tech — Electronics & Telecommunication (ENTC)</h3><p>Dr. J. J. Magdum College of Engineering, Jaysingpur</p><strong>79%</strong></article><article class="education-card reveal"><span class="edu-year">2018</span><span class="edu-type">HIGHER SECONDARY</span><h3>HSC — Computer Science</h3><p>Jaysingpur College, Jaysingpur</p><strong>69.88%</strong></article><article class="education-card reveal"><span class="edu-year">2016</span><span class="edu-type">SECONDARY SCHOOL</span><h3>SSC</h3><p>Shri Padmaraje Vidyalaya, Shirol</p><strong>82.40%</strong></article></div>
+
+      <div class="section-kicker reveal">
+        05 / EDUCATION
+      </div>
+
+      <div class="section-heading-row">
+        <h2 class="section-title reveal">
+          Built on a strong
+          <span class="gradient-text">foundation.</span>
+        </h2>
+      </div>
+
+      <div class="education-grid">
+
+        <article class="education-card primary-edu reveal">
+          <span class="edu-year">2022</span>
+          <span class="edu-type">BACHELOR'S DEGREE</span>
+          <h3>B.Tech — Electronics & Telecommunication (ENTC)</h3>
+          <p>Dr. J. J. Magdum College of Engineering, Jaysingpur</p>
+          <strong>79%</strong>
+        </article>
+
+        <article class="education-card reveal">
+          <span class="edu-year">2018</span>
+          <span class="edu-type">HIGHER SECONDARY</span>
+          <h3>HSC — Computer Science</h3>
+          <p>Jaysingpur College, Jaysingpur</p>
+          <strong>69.88%</strong>
+        </article>
+
+        <article class="education-card reveal">
+          <span class="edu-year">2016</span>
+          <span class="edu-type">SECONDARY SCHOOL</span>
+          <h3>SSC</h3>
+          <p>Shri Padmaraje Vidyalaya, Shirol</p>
+          <strong>82.40%</strong>
+        </article>
+
+      </div>
+
     </section>
 
-    <section class="contact section" id="contact"><div class="contact-glow"></div><div class="section-kicker reveal">06 / CONTACT</div><div class="contact-content reveal"><p class="contact-overline">HAVE A PROJECT OR OPPORTUNITY?</p><h2>Let's build something<br><span class="gradient-text">that moves the world.</span></h2><p class="contact-copy">Interested in embedded software, firmware development or engineering opportunities? I'd be glad to connect.</p><div class="contact-actions"><a class="btn btn-primary" href="mailto:shubhamjadhav140149@gmail.com">Email Shubham <span>↗</span></a><a class="btn btn-ghost" href="tel:+918999140149">Call +91 89991 40149 <span>↗</span></a></div><div class="contact-details"><div><small>EMAIL</small><a href="mailto:shubhamjadhav140149@gmail.com">shubhamjadhav140149@gmail.com</a></div><div><small>PHONE</small><a href="tel:+918999140149">+91 89991 40149</a></div><div><small>LOCATION</small><span>Pune, Maharashtra, India</span></div></div></div></section>
+    <!-- CONTACT -->
+    <section class="contact section" id="contact">
+
+      <div class="contact-glow"></div>
+
+      <div class="section-kicker reveal">
+        06 / CONTACT
+      </div>
+
+      <div class="contact-content reveal">
+
+        <p class="contact-overline">
+          HAVE A PROJECT OR OPPORTUNITY?
+        </p>
+
+        <h2>
+          Let's build something<br />
+          <span class="gradient-text">that moves the world.</span>
+        </h2>
+
+        <p class="contact-copy">
+          Interested in embedded software, firmware development
+          or engineering opportunities? I'd be glad to connect.
+        </p>
+
+        <div class="contact-actions">
+
+          <a
+            class="btn btn-primary"
+            href="mailto:shubhamjadhav140149@gmail.com"
+          >
+            Email Shubham <span>↗</span>
+          </a>
+
+          <a
+            class="btn btn-ghost"
+            href="tel:+918999140149"
+          >
+            Call +91 89991 40149 <span>↗</span>
+          </a>
+
+        </div>
+
+        <div class="contact-details">
+
+          <div>
+            <small>EMAIL</small>
+            <a href="mailto:shubhamjadhav140149@gmail.com">
+              shubhamjadhav140149@gmail.com
+            </a>
+          </div>
+
+          <div>
+            <small>PHONE</small>
+            <a href="tel:+918999140149">
+              +91 89991 40149
+            </a>
+          </div>
+
+          <div>
+            <small>LOCATION</small>
+            <span>Pune, Maharashtra, India</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
   </main>
-  <footer><a class="brand" href="#home"><span class="brand-mark">SJ</span><span>SHUBHAM<span class="brand-dot">.</span></span></a><p>Designed to connect engineering with possibility.</p><a href="#top" class="back-top">BACK TO TOP ↑</a><small>© <span id="year"></span> Shubham Shrikant Jadhav. All rights reserved.</small></footer>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <a class="brand" href="#home">
+      <span class="brand-mark">SJ</span>
+      <span>SHUBHAM<span class="brand-dot">.</span></span>
+    </a>
+
+    <p>Designed to connect engineering with possibility.</p>
+
+    <a href="#top" class="back-top">
+      BACK TO TOP ↑
+    </a>
+
+    <small>
+      © <span id="year"></span>
+      Shubham Shrikant Jadhav. All rights reserved.
+    </small>
+
+  </footer>
+
+  <!-- Animation libraries -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+  ></script>
+
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+  ></script>
+
+  <!-- Portfolio JavaScript -->
   <script src="assets/script.js"></script>
+
 </body>
 </html>
