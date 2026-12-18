@@ -1,665 +1,267 @@
+import * as THREE from "three";
 
-/* =========================================
-   SHUBHAM JADHAV - PORTFOLIO JAVASCRIPT
-   Animations, navigation, cursor and effects
-========================================= */
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
-(() => {
-  "use strict";
+const CONFIG = {
+  // Add the Sketchfab embed URL for a project to activate its viewer.
+  // Example: "https://sketchfab.com/models/MODEL_ID/embed"
+  sketchfabModels: {
+    track: "",
+    servo: "",
+    gsm: "",
+    medicine: "",
+    packaging: ""
+  },
+  // Optional Spline scene URL. If set, it replaces the Three.js hero scene.
+  splineUrl: window.PORTFOLIO_SPLINE_URL || ""
+};
 
-  const $ = (selector, parent = document) =>
-    parent.querySelector(selector);
+const projectNames = {
+  track: "Track & Trace System",
+  servo: "Servo-Based Label Applicator",
+  gsm: "GSM-Based Annunciator",
+  medicine: "Automated Medicine Dispenser Robot",
+  packaging: "TDK Capacitor Case Packaging"
+};
 
-  const $$ = (selector, parent = document) =>
-    [...parent.querySelectorAll(selector)];
+function initLoader() {
+  const loader = $("#loader");
+  const hide = () => window.setTimeout(() => loader?.classList.add("done"), 350);
+  if (document.readyState === "complete") hide();
+  else window.addEventListener("load", hide, { once: true });
+  window.setTimeout(hide, 2400);
+}
 
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+function initNavigation() {
+  const toggle = $("#menuToggle");
+  const nav = $("#nav");
+  toggle?.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  $$("#nav a").forEach(link => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    toggle?.setAttribute("aria-expanded", "false");
+  }));
+  $("#year").textContent = new Date().getFullYear();
+}
 
-  const isTouchDevice = window.matchMedia(
-    "(pointer: coarse)"
-  ).matches;
+function initHeroScene() {
+  const host = $(".hero-visual");
+  const canvas = $("#pcbCanvas");
+  if (!host || !canvas) return;
 
-  /* -----------------------------------------
-     INTRO LOADER
-  ----------------------------------------- */
-
-  const loader = $("#introLoader");
-  const loaderBar = $("#loaderBar");
-  const loaderPercent = $("#loaderPercent");
-
-  let loaderFinished = false;
-
-  function finishLoader() {
-    if (loaderFinished) return;
-    loaderFinished = true;
-
-    if (loaderBar) loaderBar.style.width = "100%";
-    if (loaderPercent) loaderPercent.textContent = "100%";
-
-    setTimeout(() => {
-      loader?.classList.add("hide");
-      document.body.classList.add("page-loaded");
-      initializeAnimations();
-    }, 350);
+  if (CONFIG.splineUrl) {
+    const frame = document.createElement("iframe");
+    frame.className = "spline-hero";
+    frame.src = CONFIG.splineUrl;
+    frame.title = "Interactive 3D embedded systems scene";
+    frame.loading = "lazy";
+    frame.allow = "autoplay; fullscreen; xr-spatial-tracking";
+    frame.setAttribute("allowfullscreen", "");
+    canvas.replaceWith(frame);
+    return;
   }
 
-  if (loader && !reducedMotion) {
-    let progress = 0;
-
-    const loadingInterval = setInterval(() => {
-      progress = Math.min(progress + Math.random() * 15, 92);
-
-      if (loaderBar) {
-        loaderBar.style.width = `${progress}%`;
-      }
-
-      if (loaderPercent) {
-        loaderPercent.textContent = `${Math.floor(progress)}%`;
-      }
-    }, 180);
-
-    window.addEventListener("load", () => {
-      clearInterval(loadingInterval);
-      finishLoader();
-    }, { once: true });
-
-    // Prevent the loader from remaining visible if an external resource fails.
-    setTimeout(() => {
-      clearInterval(loadingInterval);
-      finishLoader();
-    }, 4500);
-  } else {
-    finishLoader();
+  let renderer, scene, camera, board, animationId;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  } catch (error) {
+    host.classList.add("scene-fallback");
+    return;
   }
 
-  /* -----------------------------------------
-     MOBILE NAVIGATION
-  ----------------------------------------- */
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const width = host.clientWidth;
+  const height = host.clientHeight;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+  renderer.setSize(width, height, false);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.25;
 
-  const menuToggle = $("#menuToggle");
-  const navMenu = $("#navMenu");
-  const navLinks = $$(".nav-link, .nav-contact", navMenu || document);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
+  camera.position.set(0, 4.8, 10.5);
+  camera.lookAt(0, 0, 0);
 
-  function closeMenu() {
-    navMenu?.classList.remove("open");
-    menuToggle?.setAttribute("aria-expanded", "false");
-    menuToggle?.setAttribute("aria-label", "Open navigation");
-  }
+  scene.add(new THREE.AmbientLight(0x8abfff, 1.25));
+  const key = new THREE.PointLight(0x50dcff, 65, 18);
+  key.position.set(3, 4, 4);
+  scene.add(key);
+  const fill = new THREE.PointLight(0x627bff, 45, 20);
+  fill.position.set(-4, 1, -3);
+  scene.add(fill);
 
-  menuToggle?.addEventListener("click", () => {
-    const isOpen = navMenu?.classList.toggle("open");
+  board = new THREE.Group();
+  scene.add(board);
 
-    menuToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
-    menuToggle.setAttribute(
-      "aria-label",
-      isOpen ? "Close navigation" : "Open navigation"
-    );
+  const pcbMat = new THREE.MeshStandardMaterial({ color: 0x0b2635, metalness: 0.55, roughness: 0.42 });
+  const boardMesh = new THREE.Mesh(new THREE.BoxGeometry(6.3, 0.18, 4.3), pcbMat);
+  boardMesh.position.y = -0.13;
+  board.add(boardMesh);
+
+  const edgeMat = new THREE.MeshStandardMaterial({ color: 0x1b819b, metalness: 0.8, roughness: 0.28 });
+  const edge = new THREE.Mesh(new THREE.BoxGeometry(6.36, 0.055, 4.36), edgeMat);
+  edge.position.y = -0.22;
+  board.add(edge);
+
+  const traceMat = new THREE.MeshStandardMaterial({ color: 0x35c9df, emissive: 0x0b6c88, emissiveIntensity: 1.15, metalness: 0.5, roughness: 0.3 });
+  const tracePositions = [
+    [-2.4, .0, -1.4, 2.4, .0, -1.4], [-2.4, .0, -.7, -1.2, .0, -.7],
+    [-1.2, .0, -.7, -1.2, .0, 1.3], [-1.2, .0, 1.3, 1.9, .0, 1.3],
+    [1.9, .0, 1.3, 1.9, .0, -.9], [1.9, .0, -.9, 2.6, .0, -.9],
+    [-2.5, .0, .7, -.7, .0, .7], [-.7, .0, .7, -.7, .0, -1.5],
+    [.7, .0, -1.7, .7, .0, -.8], [.7, .0, -.8, 2.6, .0, -.8],
+    [-2.8, .0, 1.55, -1.9, .0, 1.55], [-1.9, .0, 1.55, -1.9, .0, .95]
+  ];
+  tracePositions.forEach(([x1,y1,z1,x2,y2,z2]) => {
+    const dx=x2-x1, dz=z2-z1, length=Math.hypot(dx,dz);
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(length, .025, .035), traceMat);
+    mesh.position.set((x1+x2)/2, .005, (z1+z2)/2);
+    mesh.rotation.y = -Math.atan2(dz,dx);
+    board.add(mesh);
   });
 
-  navLinks.forEach((link) => {
-    link.addEventListener("click", closeMenu);
+  const chipMat = new THREE.MeshStandardMaterial({ color: 0x101725, metalness: .7, roughness: .28 });
+  const chipTop = new THREE.MeshStandardMaterial({ color: 0x18283b, metalness: .55, roughness: .3, emissive: 0x061a2d, emissiveIntensity: .5 });
+  function addChip(x,z,w,d,h=0.34) {
+    const group = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), chipMat);
+    body.position.y = .17;
+    group.add(body);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(w*.88,.035,d*.88), chipTop);
+    top.position.y = .35;
+    group.add(top);
+    const pinMat = new THREE.MeshStandardMaterial({color:0x91d9e8,metalness:.85,roughness:.2});
+    for(let i=0;i<Math.max(3,Math.floor(w/.18));i++){
+      const px=-w/2+.09+i*(w-.18)/(Math.max(3,Math.floor(w/.18))-1);
+      [-1,1].forEach(side=>{
+        const pin=new THREE.Mesh(new THREE.BoxGeometry(.045,.045,.14),pinMat);
+        pin.position.set(px,.08,side*(d/2+.045));group.add(pin);
+      });
+    }
+    group.position.set(x,0,z);board.add(group);
+    const glow = new THREE.PointLight(0x43dfff, 2.5, 2.1);
+    glow.position.set(x,.55,z);board.add(glow);
+  }
+  addChip(-.15,-.25,1.35,1.1,.42);
+  addChip(2.05,.15,.82,.78,.3);
+  addChip(-2.25,-.95,.72,.65,.28);
+  addChip(-2.15,1.45,.82,.62,.28);
+  addChip(.55,1.55,.62,.5,.26);
+
+  const componentMat = new THREE.MeshStandardMaterial({color:0x5ba6b8,metalness:.72,roughness:.24});
+  for(let i=0;i<24;i++){
+    const x=-2.75+(i%8)*.77, z=-1.7+Math.floor(i/8)*1.65;
+    const part=new THREE.Mesh(new THREE.BoxGeometry(.16,.14,.22),componentMat);
+    part.position.set(x,.08,z);board.add(part);
+  }
+  const ledMat = new THREE.MeshStandardMaterial({color:0x75f7ff,emissive:0x24cfff,emissiveIntensity:2.8});
+  [[-2.7,-1.8],[2.7,1.7],[2.7,-1.8],[-2.7,1.7]].forEach(([x,z])=>{
+    const led=new THREE.Mesh(new THREE.SphereGeometry(.075,12,12),ledMat);
+    led.position.set(x,.16,z);board.add(led);
   });
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
+  const ringMat = new THREE.MeshBasicMaterial({color:0x3288b8,transparent:true,opacity:.5});
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(3.9,.008,8,120),ringMat);
+  ring.rotation.x=Math.PI/2;ring.position.y=-.45;scene.add(ring);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(4.3,.006,8,120),new THREE.MeshBasicMaterial({color:0x5b7aff,transparent:true,opacity:.28}));
+  ring2.rotation.x=Math.PI/2;ring2.position.y=-.5;scene.add(ring2);
+
+  const stars = new THREE.Group();
+  const starGeo = new THREE.BufferGeometry();
+  const starPositions=[];
+  for(let i=0;i<160;i++) starPositions.push((Math.random()-.5)*13,Math.random()*4-1,(Math.random()-.5)*10);
+  starGeo.setAttribute("position",new THREE.Float32BufferAttribute(starPositions,3));
+  const starPoints = new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x65dfff,size:.025,transparent:true,opacity:.7}));
+  stars.add(starPoints);scene.add(stars);
+
+  let pointerX=0,pointerY=0;
+  host.addEventListener("pointermove",e=>{
+    const rect=host.getBoundingClientRect();
+    pointerX=((e.clientX-rect.left)/rect.width-.5);
+    pointerY=((e.clientY-rect.top)/rect.height-.5);
+  },{passive:true});
+
+  const clock=new THREE.Clock();
+  function render(){
+    animationId=requestAnimationFrame(render);
+    const t=clock.getElapsedTime();
+    if(!reducedMotion){
+      board.rotation.y=Math.sin(t*.22)*.16+pointerX*.12;
+      board.rotation.x=-.16+Math.cos(t*.2)*.035-pointerY*.07;
+      board.position.y=Math.sin(t*.65)*.08;
+      ring.rotation.z=t*.035;
+      ring2.rotation.z=-t*.025;
+      stars.rotation.y=t*.008;
+    }
+    renderer.render(scene,camera);
+  }
+  render();
+
+  const resize=()=>{
+    const w=host.clientWidth,h=host.clientHeight;
+    camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
+  };
+  const observer=new ResizeObserver(resize);observer.observe(host);
+  window.addEventListener("beforeunload",()=>{cancelAnimationFrame(animationId);observer.disconnect();renderer.dispose();},{once:true});
+}
+
+function initAnimations() {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from(".hero-copy > *",{y:24,opacity:0,duration:.85,stagger:.12,ease:"power3.out",delay:.25});
+  gsap.from(".hero-visual",{opacity:0,scale:.94,duration:1.2,ease:"power2.out",delay:.35});
+  $$(".section-kicker").forEach(el=>gsap.from(el,{scrollTrigger:{trigger:el,start:"top 88%"},x:-25,opacity:0,duration:.7,ease:"power2.out"}));
+  $$(".section-heading").forEach(el=>gsap.from(el,{scrollTrigger:{trigger:el,start:"top 85%"},y:35,opacity:0,duration:.8,ease:"power3.out"}));
+  $$(".skill-card").forEach((el,i)=>gsap.from(el,{scrollTrigger:{trigger:el,start:"top 90%"},y:30,opacity:0,duration:.65,delay:(i%3)*.07,ease:"power2.out"}));
+  $$(".timeline-item").forEach(el=>gsap.from(el,{scrollTrigger:{trigger:el,start:"top 88%"},x:35,opacity:0,duration:.75,ease:"power2.out"}));
+  $$(".project-card").forEach((el,i)=>gsap.from(el,{scrollTrigger:{trigger:el,start:"top 88%"},y:38,opacity:0,duration:.75,delay:(i%2)*.08,ease:"power2.out"}));
+  gsap.from(".education-list article",{scrollTrigger:{trigger:".education-list",start:"top 85%"},y:20,opacity:0,duration:.65,stagger:.12});
+  gsap.from(".contact-content > *",{scrollTrigger:{trigger:".contact",start:"top 75%"},y:24,opacity:0,duration:.7,stagger:.1});
+}
+
+function initModelViewer() {
+  const modal=$("#modelModal"),frameWrap=$("#modelFrameWrap"),title=$("#modalTitle");
+  const close=()=>{
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden","true");
+    frameWrap.innerHTML="";
+    document.body.style.overflow="";
+  };
+  $$("[data-model]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const key=button.dataset.model;
+      title.textContent=projectNames[key]||"Project 3D Preview";
+      frameWrap.innerHTML="";
+      const url=CONFIG.sketchfabModels[key];
+      if(url && /^https:\/\/(sketchfab\.com|www\.sketchfab\.com)\//.test(url)){
+        const iframe=document.createElement("iframe");
+        iframe.src=url;
+        iframe.title=title.textContent+" 3D model";
+        iframe.allow="autoplay; fullscreen; xr-spatial-tracking";
+        iframe.setAttribute("allowfullscreen","");
+        iframe.loading="lazy";
+        frameWrap.appendChild(iframe);
+      } else {
+        const empty=document.createElement("div");
+        empty.className="model-empty";
+        empty.innerHTML='<div class="empty-cube">◇</div><h4>3D model slot ready</h4><p>Add a Sketchfab embed URL for this project in <code>assets/script.js</code>. The viewer will load only when requested to keep the portfolio fast.</p><a href="https://sketchfab.com/3d-models" target="_blank" rel="noopener">Find a model on Sketchfab ↗</a>';
+        frameWrap.appendChild(empty);
+      }
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden","false");
+      document.body.style.overflow="hidden";
+    });
   });
-
-  document.addEventListener("click", (event) => {
-    if (
-      navMenu?.classList.contains("open") &&
-      !navMenu.contains(event.target) &&
-      !menuToggle?.contains(event.target)
-    ) {
-      closeMenu();
-    }
-  });
-
-  /* -----------------------------------------
-     FOOTER YEAR
-  ----------------------------------------- */
-
-  const yearElement = $("#currentYear");
-
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-
-  /* -----------------------------------------
-     HEADER SCROLL EFFECT
-  ----------------------------------------- */
-
-  const header = $("#siteHeader");
-  const scrollProgress = $("#scrollProgress");
-
-  function updateScrollUI() {
-    const scrollTop = window.scrollY;
-    const maxScroll =
-      document.documentElement.scrollHeight - window.innerHeight;
-
-    if (header) {
-      header.classList.toggle("scrolled", scrollTop > 30);
-    }
-
-    if (scrollProgress) {
-      const progress = maxScroll > 0
-        ? (scrollTop / maxScroll) * 100
-        : 0;
-
-      scrollProgress.style.width = `${progress}%`;
-    }
-  }
-
-  window.addEventListener("scroll", updateScrollUI, {
-    passive: true
-  });
-
-  updateScrollUI();
-
-  /* -----------------------------------------
-     ACTIVE NAVIGATION
-  ----------------------------------------- */
-
-  const sections = $$("main section[id]");
-  const mainNavLinks = $$(".nav-link");
-
-  if ("IntersectionObserver" in window) {
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-
-          const sectionId = entry.target.id;
-
-          mainNavLinks.forEach((link) => {
-            const isActive =
-              link.getAttribute("href") === `#${sectionId}`;
-
-            link.classList.toggle("active", isActive);
-          });
-        });
-      },
-      {
-        rootMargin: "-35% 0px -55% 0px",
-        threshold: 0
-      }
-    );
-
-    sections.forEach((section) => {
-      sectionObserver.observe(section);
-    });
-  }
-
-  /* -----------------------------------------
-     SCROLL REVEAL
-  ----------------------------------------- */
-
-  function initializeReveal() {
-    const revealElements = $$(".reveal");
-
-    if (reducedMotion || !("IntersectionObserver" in window)) {
-      revealElements.forEach((element) => {
-        element.classList.add("is-visible");
-      });
-      return;
-    }
-
-    document.body.classList.add("js-ready");
-
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -45px 0px"
-      }
-    );
-
-    revealElements.forEach((element) => {
-      revealObserver.observe(element);
-    });
-  }
-
-  /* -----------------------------------------
-     ANIMATED STAT COUNTERS
-  ----------------------------------------- */
-
-  function initializeCounters() {
-    const counters = $$("[data-count]");
-
-    if (!("IntersectionObserver" in window)) {
-      counters.forEach((counter) => {
-        counter.textContent = counter.dataset.count;
-      });
-      return;
-    }
-
-    const counterObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-
-          const counter = entry.target;
-          const target = Number(counter.dataset.count);
-
-          if (reducedMotion) {
-            counter.textContent = target;
-            observer.unobserve(counter);
-            return;
-          }
-
-          const duration = 1200;
-          const startTime = performance.now();
-
-          function updateCounter(currentTime) {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-
-            counter.textContent = Math.floor(target * eased);
-
-            if (progress < 1) {
-              requestAnimationFrame(updateCounter);
-            } else {
-              counter.textContent = target;
-            }
-          }
-
-          requestAnimationFrame(updateCounter);
-          observer.unobserve(counter);
-        });
-      },
-      { threshold: 0.6 }
-    );
-
-    counters.forEach((counter) => {
-      counterObserver.observe(counter);
-    });
-  }
-
-  /* -----------------------------------------
-     CUSTOM CURSOR
-  ----------------------------------------- */
-
-  function initializeCursor() {
-    if (isTouchDevice || reducedMotion) return;
-
-    const dot = $("#cursorDot");
-    const ring = $("#cursorRing");
-
-    if (!dot || !ring) return;
-
-    document.body.classList.add("custom-cursor-active");
-
-    let mouseX = 0;
-    let mouseY = 0;
-    let ringX = 0;
-    let ringY = 0;
-
-    document.addEventListener("mousemove", (event) => {
-      mouseX = event.clientX;
-      mouseY = event.clientY;
-
-      dot.style.transform =
-        `translate(${mouseX - 3}px, ${mouseY - 3}px)`;
-    });
-
-    function animateCursor() {
-      ringX += (mouseX - ringX) * 0.16;
-      ringY += (mouseY - ringY) * 0.16;
-
-      ring.style.transform =
-        `translate(${ringX - 16}px, ${ringY - 16}px)`;
-
-      requestAnimationFrame(animateCursor);
-    }
-
-    animateCursor();
-
-    const interactiveElements = $$(
-      "a, button, .project-card, .skill-card"
-    );
-
-    interactiveElements.forEach((element) => {
-      element.addEventListener("mouseenter", () => {
-        ring.style.width = "48px";
-        ring.style.height = "48px";
-        ring.style.background = "rgba(66, 232, 245, 0.08)";
-      });
-
-      element.addEventListener("mouseleave", () => {
-        ring.style.width = "32px";
-        ring.style.height = "32px";
-        ring.style.background = "transparent";
-      });
-    });
-
-    document.addEventListener("mouseleave", () => {
-      dot.style.opacity = "0";
-      ring.style.opacity = "0";
-    });
-
-    document.addEventListener("mouseenter", () => {
-      dot.style.opacity = "1";
-      ring.style.opacity = "1";
-    });
-  }
-
-  /* -----------------------------------------
-     PARTICLE NETWORK CANVAS
-  ----------------------------------------- */
-
-  function initializeParticles() {
-    const canvas = $("#particleCanvas");
-    if (!canvas || reducedMotion || isTouchDevice) return;
-
-    const context = canvas.getContext("2d");
-    if (!context) return;
-
-    let width = 0;
-    let height = 0;
-    let particles = [];
-
-    const particleCount = window.innerWidth < 700 ? 25 : 55;
-    const connectionDistance = 125;
-
-    function resizeCanvas() {
-      const hero = $(".hero");
-      if (!hero) return;
-
-      const rect = hero.getBoundingClientRect();
-
-      width = rect.width;
-      height = rect.height;
-
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-
-      canvas.width = width * ratio;
-      canvas.height = height * ratio;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-      particles = Array.from(
-        { length: particleCount },
-        () => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
-          radius: Math.random() * 1.5 + 0.6
-        })
-      );
-    }
-
-    function drawParticles() {
-      context.clearRect(0, 0, width, height);
-
-      particles.forEach((particle, index) => {
-        particle.x += particle.vx;
-        particle.y += particle.vy;
-
-        if (particle.x < 0 || particle.x > width) {
-          particle.vx *= -1;
-        }
-
-        if (particle.y < 0 || particle.y > height) {
-          particle.vy *= -1;
-        }
-
-        context.beginPath();
-        context.arc(
-          particle.x,
-          particle.y,
-          particle.radius,
-          0,
-          Math.PI * 2
-        );
-
-        context.fillStyle = "rgba(66, 232, 245, 0.65)";
-        context.fill();
-
-        for (let j = index + 1; j < particles.length; j++) {
-          const other = particles[j];
-          const dx = particle.x - other.x;
-          const dy = particle.y - other.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < connectionDistance) {
-            const opacity = 1 - distance / connectionDistance;
-
-            context.beginPath();
-            context.moveTo(particle.x, particle.y);
-            context.lineTo(other.x, other.y);
-            context.strokeStyle =
-              `rgba(66, 232, 245, ${opacity * 0.15})`;
-            context.lineWidth = 1;
-            context.stroke();
-          }
-        }
-      });
-
-      requestAnimationFrame(drawParticles);
-    }
-
-    resizeCanvas();
-    drawParticles();
-
-    window.addEventListener("resize", resizeCanvas);
-  }
-
-  /* -----------------------------------------
-     GSAP ANIMATIONS
-  ----------------------------------------- */
-
-  function initializeGSAP() {
-    if (
-      reducedMotion ||
-      !window.gsap ||
-      !window.ScrollTrigger
-    ) {
-      return;
-    }
-
-    const gsap = window.gsap;
-    gsap.registerPlugin(window.ScrollTrigger);
-
-    // Hero entrance animation
-    const heroTimeline = gsap.timeline({
-      defaults: {
-        ease: "power3.out"
-      }
-    });
-
-    heroTimeline
-      .from(".hero .eyebrow", {
-        y: 20,
-        opacity: 0,
-        duration: 0.6
-      })
-      .from(".hero-title", {
-        y: 45,
-        opacity: 0,
-        duration: 0.9
-      }, "-=0.25")
-      .from(".hero-description", {
-        y: 25,
-        opacity: 0,
-        duration: 0.7
-      }, "-=0.45")
-      .from(".hero-actions", {
-        y: 20,
-        opacity: 0,
-        duration: 0.6
-      }, "-=0.4")
-      .from(".hero-meta > div", {
-        y: 15,
-        opacity: 0,
-        stagger: 0.12,
-        duration: 0.5
-      }, "-=0.3");
-
-    // Floating hero chip
-    gsap.to(".chip", {
-      y: -12,
-      duration: 2.5,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut"
-    });
-
-    // Orbit rotation
-    gsap.to(".orbit-two", {
-      rotation: 360,
-      duration: 35,
-      repeat: -1,
-      ease: "none"
-    });
-
-    gsap.to(".orbit-three", {
-      rotation: -360,
-      duration: 55,
-      repeat: -1,
-      ease: "none"
-    });
-
-    // Section heading reveal
-    $$(".section-heading").forEach((heading) => {
-      gsap.from(heading, {
-        y: 35,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: heading,
-          start: "top 85%",
-          once: true
-        }
-      });
-    });
-
-    // Project card entrance
-    gsap.from(".project-card", {
-      y: 40,
-      opacity: 0,
-      stagger: 0.15,
-      duration: 0.8,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: ".projects-grid",
-        start: "top 80%",
-        once: true
-      }
-    });
-
-    // Skills card entrance
-    gsap.from(".skill-card", {
-      y: 30,
-      opacity: 0,
-      stagger: 0.08,
-      duration: 0.7,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: ".skills-grid",
-        start: "top 82%",
-        once: true
-      }
-    });
-
-    // Timeline entrance
-    gsap.from(".timeline-item", {
-      x: -35,
-      opacity: 0,
-      stagger: 0.2,
-      duration: 0.8,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: ".timeline",
-        start: "top 80%",
-        once: true
-      }
-    });
-
-    // Parallax visual
-    gsap.to(".hero-visual", {
-      y: 65,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".hero",
-        start: "top top",
-        end: "bottom top",
-        scrub: true
-      }
-    });
-
-    // Contact panel entrance
-    gsap.from(".contact-panel", {
-      y: 45,
-      opacity: 0,
-      duration: 0.9,
-      scrollTrigger: {
-        trigger: ".contact-panel",
-        start: "top 85%",
-        once: true
-      }
-    });
-
-    window.ScrollTrigger.refresh();
-  }
-
-  /* -----------------------------------------
-     PROJECT CARD TILT
-  ----------------------------------------- */
-
-  function initializeCardEffects() {
-    if (isTouchDevice || reducedMotion) return;
-
-    $$(".project-card, .skill-card").forEach((card) => {
-      card.addEventListener("mousemove", (event) => {
-        const rect = card.getBoundingClientRect();
-
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
-
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = ((y - centerY) / centerY) * -2.5;
-        const rotateY = ((x - centerX) / centerX) * 2.5;
-
-        card.style.transform =
-          `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-      });
-
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
-      });
-    });
-  }
-
-  /* -----------------------------------------
-     INITIALIZE ALL FEATURES
-  ----------------------------------------- */
-
-  function initializeAnimations() {
-    initializeReveal();
-    initializeCounters();
-    initializeCursor();
-    initializeParticles();
-    initializeGSAP();
-    initializeCardEffects();
-  }
-
-  // Fallback if the load event already fired.
-  if (document.readyState === "complete") {
-    finishLoader();
-  }
-})();
+  $$("[data-close]",modal).forEach(el=>el.addEventListener("click",close));
+  window.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))close();});
+}
+
+initLoader();
+initNavigation();
+initHeroScene();
+initModelViewer();
+window.addEventListener("load",initAnimations,{once:true});
